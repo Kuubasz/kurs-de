@@ -10,3 +10,26 @@ WHERE o.status <> 'anulowane'
 GROUP BY c.customer_id, c.first_name, c.last_name, c.city
 ORDER BY wartosc DESC
 LIMIT 10;
+
+-- Zadanie 2
+WITH przychod_na_kategorie AS (
+	SELECT 
+		ca.name,
+		SUM(oi.quantity * oi.unit_price) AS przychod
+	FROM order_items oi
+	JOIN orders o USING(order_id)
+	JOIN products p USING(product_id)
+	JOIN categories ca USING(category_id)
+	WHERE o.status <> 'anulowane'
+	GROUP BY ca.name
+),
+przychod_sklep AS (
+	SELECT 
+		SUM(przychod) AS laczny -- laczny przychod tez jest bez zamowien anulowane
+	FROM przychod_na_kategorie 
+)
+
+SELECT name, przychod,
+	ROUND(przychod / (SELECT laczny FROM przychod_sklep) * 100, 2)
+FROM przychod_na_kategorie
+ORDER BY przychod DESC;
