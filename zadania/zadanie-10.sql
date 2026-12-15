@@ -33,3 +33,23 @@ SELECT name, przychod,
 	ROUND(przychod / (SELECT laczny FROM przychod_sklep) * 100, 2)
 FROM przychod_na_kategorie
 ORDER BY przychod DESC;
+
+-- Zadanie 3
+WITH wartosc_zamowienia AS (
+	SELECT c.region, o.order_id, SUM(oi.quantity * oi.unit_price) AS wartosc
+	FROM order_items oi
+	JOIN orders o USING(order_id)
+	JOIN customers c USING(customer_id)
+	WHERE o.status <> 'anulowane'
+	GROUP BY c.region, o.order_id
+)
+
+SELECT 
+	region,
+	COUNT(*) AS liczba_zamowien,
+	ROUND(AVG(wartosc),2) AS srednia,
+	MIN(wartosc) AS najnizsza,
+	MAX(wartosc) AS najwyzsza
+FROM wartosc_zamowienia
+GROUP BY region
+ORDER BY srednia DESC
