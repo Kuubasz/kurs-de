@@ -188,6 +188,24 @@ GROUP BY miesiac
 ORDER BY miesiac ASC;
 
 
+-- Zadanie 11
+
+WITH klienci_w_wojewodztwie AS (
+	SELECT region,
+	COUNT(*) AS liczba_klientow,
+	SUM(CASE WHEN phone IS NULL THEN 1 ELSE 0 END) AS liczba_klientow_bez_telefonu
+	FROM customers
+	GROUP BY region
+	HAVING SUM(CASE WHEN phone IS NULL THEN 1 ELSE 0 END) >= 1  
+)
+
+SELECT region, liczba_klientow, liczba_klientow_bez_telefonu,
+	ROUND((liczba_klientow_bez_telefonu::NUMERIC / liczba_klientow) * 100, 2) AS procentowo
+FROM klienci_w_wojewodztwie
+ORDER BY procentowo DESC;
+
+
+
 
 
 
