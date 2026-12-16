@@ -177,6 +177,16 @@ SELECT kategoria, ranking, produkt, przychod
 FROM najwyzszy_przychod_kategoria
 WHERE ranking BETWEEN 1 AND 3;
 
+-- Zadanie 10
+
+SELECT 
+	DATE_TRUNC('month', registered_at) AS miesiac,
+	COUNT(*) AS liczba_nowych_klientow
+FROM customers
+WHERE EXTRACT(YEAR FROM registered_at) = 2024
+GROUP BY miesiac
+ORDER BY miesiac ASC;
+
 
 
 
