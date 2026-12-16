@@ -223,7 +223,27 @@ SELECT COUNT(*), ROUND(SUM(srednia), 2)
 FROM wartosc_zamowienia
 WHERE srednia > (SELECT ogolna_srednia FROM srednia_wartosc_zamowienia);
 
+-- Zadanie 13
 
+WITH przychod_rok AS (
+	SELECT 
+		EXTRACT(YEAR FROM o.order_date) AS rok,
+		DATE_TRUNC('month', o.order_date) AS miesiac,
+		SUM(oi.quantity * oi.unit_price) AS przychod
+	FROM order_items oi
+	JOIN orders o USING(order_id)
+	WHERE o.status <> 'anulowane'
+	GROUP BY rok, miesiac
+),
+miesiac_z_najwyzszym_przychodem AS (
+	SELECT *,
+		ROW_NUMBER() OVER (PARTITION BY rok ORDER BY przychod DESC) AS ranking
+	FROM przychod_rok
+)
+
+SELECT rok, miesiac, przychod
+FROM miesiac_z_najwyzszym_przychodem
+WHERE ranking = 1;
 
 
 
