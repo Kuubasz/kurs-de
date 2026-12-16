@@ -130,5 +130,24 @@ GROUP BY c.customer_id, c.first_name, c.last_name, c.city
 HAVING COUNT(DISTINCT DATE_TRUNC('month', o.order_date)) >= 3
 ORDER BY liczba_miesiecy DESC;
 
+-- Zadanie 8
+
+
+WITH zamowienia_wojewodztwa AS (
+	SELECT 	
+		AVG(shipped_date - order_date) AS sredni_czas_realizacji,
+		region,
+		COUNT(*) AS liczba_zamowien
+	FROM orders o
+	JOIN customers c USING(customer_id)
+	WHERE o.status = 'wyslane' AND o.shipped_date IS NOT NULL
+	GROUP BY c.region
+)
+
+SELECT region AS wojewodztwo, liczba_zamowien, 
+	ROUND(sredni_czas_realizacji, 2) AS sredni_czas_realizacji
+FROM zamowienia_wojewodztwa
+ORDER BY sredni_czas_realizacji DESC;
+
 
 
