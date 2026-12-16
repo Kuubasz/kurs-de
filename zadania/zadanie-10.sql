@@ -119,4 +119,16 @@ SELECT first_name, last_name, order_date, cena
 FROM pierwsze_zamowienie
 WHERE ranga = 1
 
+-- Zadanie 7
+
+SELECT 
+	c.first_name, c.last_name, c.city,
+	COUNT(DISTINCT DATE_TRUNC('month', o.order_date)) AS liczba_miesiecy
+FROM orders o
+JOIN customers c USING(customer_id)
+GROUP BY c.customer_id, c.first_name, c.last_name, c.city
+HAVING COUNT(DISTINCT DATE_TRUNC('month', o.order_date)) >= 3
+ORDER BY liczba_miesiecy DESC;
+
+
 
