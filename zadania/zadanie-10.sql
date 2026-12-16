@@ -150,4 +150,36 @@ FROM zamowienia_wojewodztwa
 ORDER BY sredni_czas_realizacji DESC;
 
 
+-- Zadanie 9
+
+WITH przychod_produtkow AS (
+	SELECT ca.name AS kategoria,
+		p.name AS produkt,
+		SUM(oi.quantity * oi.unit_price) AS przychod
+	FROM order_items oi
+	JOIN orders o USING(order_id)
+	JOIN products p USING(product_id)
+	JOIN categories ca USING(category_id)
+	WHERE o.status <> 'anulowane'
+	GROUP BY product_id, ca.name, p.name
+),
+
+najwyzszy_przychod_kategoria AS (
+	SELECT 
+		produkt,
+		przychod,
+		kategoria,
+		ROW_NUMBER() OVER (PARTITION BY kategoria ORDER BY przychod DESC) AS ranking
+	FROM przychod_produtkow
+)
+
+SELECT kategoria, ranking, produkt, przychod
+FROM najwyzszy_przychod_kategoria
+WHERE ranking BETWEEN 1 AND 3;
+
+
+
+
+
+
 
