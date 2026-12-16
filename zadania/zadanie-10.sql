@@ -76,5 +76,27 @@ SELECT first_name, last_name, region, wydatek, ROUND(srednia, 2) AS srednia
 FROM srednia_wojewodztwa
 WHERE wydatek > srednia;
 
+-- Zadanie 5
+
+WITH przychod_roczny AS (
+	SELECT 
+		DATE_TRUNC('month', o.order_date) AS miesiac,
+		EXTRACT(YEAR FROM o.order_date) AS rok,
+		SUM(oi.quantity * oi.unit_price) AS przychod
+	FROM order_items oi
+	JOIN orders o USING(order_id)
+	WHERE o.status <> 'anulowane'
+	GROUP BY miesiac, rok
+)
+
+SELECT 
+	miesiac,
+	przychod,
+	SUM(przychod) OVER (PARTITION BY rok ORDER BY miesiac ASC) AS narastajaco
+FROM przychod_roczny
+WHERE rok = 2025 
+ORDER BY miesiac ASC;
+
+
 
 
