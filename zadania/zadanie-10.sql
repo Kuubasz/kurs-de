@@ -204,6 +204,29 @@ SELECT region, liczba_klientow, liczba_klientow_bez_telefonu,
 FROM klienci_w_wojewodztwie
 ORDER BY procentowo DESC;
 
+-- Zadanie 12
+WITH wartosc_zamowienia AS (
+	SELECT 
+		SUM(oi.quantity * oi.unit_price) AS srednia
+	FROM orders o
+	JOIN order_items oi USING(order_id)
+	WHERE o.status <> 'anulowane'
+	GROUP BY o.order_id
+),
+srednia_wartosc_zamowienia AS (
+	SELECT AVG(srednia) AS ogolna_srednia
+	FROM wartosc_zamowienia
+)
+
+
+SELECT COUNT(*), ROUND(SUM(srednia), 2)
+FROM wartosc_zamowienia
+WHERE srednia > (SELECT ogolna_srednia FROM srednia_wartosc_zamowienia);
+
+
+
+
+
 
 
 
