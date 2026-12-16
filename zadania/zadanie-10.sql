@@ -53,3 +53,28 @@ SELECT
 FROM wartosc_zamowienia
 GROUP BY region
 ORDER BY srednia DESC
+
+-- Zadanie 4
+
+WITH klienci_wydatki AS (
+	SELECT c.first_name, c.last_name, c.region,
+		SUM(oi.quantity * oi.unit_price) AS wydatek
+	FROM order_items oi
+	JOIN orders o USING(order_id)
+	JOIN customers c USING(customer_id)
+	WHERE o.status <> 'anulowane'
+	GROUP BY c.customer_id, c.region,c.first_name, c.last_name
+),
+
+srednia_wojewodztwa AS (
+		SELECT *,
+		AVG(wydatek) OVER (PARTITION BY region) AS srednia
+		FROM klienci_wydatki
+)
+
+SELECT first_name, last_name, region, wydatek, ROUND(srednia, 2) AS srednia
+FROM srednia_wojewodztwa
+WHERE wydatek > srednia;
+
+
+
