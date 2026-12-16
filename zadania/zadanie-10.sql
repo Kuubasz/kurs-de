@@ -97,6 +97,26 @@ FROM przychod_roczny
 WHERE rok = 2025 
 ORDER BY miesiac ASC;
 
+-- Zadanie 6
+WITH zamowienia_klienta AS (
+	SELECT 
+		c.first_name, c.last_name, o.order_date, c.customer_id,
+		SUM(oi.quantity * oi.unit_price) AS cena
+	FROM orders o
+	JOIN order_items oi USING(order_id)
+	JOIN customers c USING(customer_id)
+	GROUP BY o.order_id, c.first_name, c.last_name, o.order_date, c.customer_id
+	
+),
 
+pierwsze_zamowienie AS (
+	SELECT *,
+		ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date ASC) AS ranga
+	FROM zamowienia_klienta
+)
+
+SELECT first_name, last_name, order_date, cena
+FROM pierwsze_zamowienie
+WHERE ranga = 1
 
 
