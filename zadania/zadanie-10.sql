@@ -14,6 +14,7 @@ LIMIT 10;
 -- Zadanie 2
 WITH przychod_na_kategorie AS (
 	SELECT 
+		ca.category_id,
 		ca.name,
 		SUM(oi.quantity * oi.unit_price) AS przychod
 	FROM order_items oi
@@ -21,7 +22,7 @@ WITH przychod_na_kategorie AS (
 	JOIN products p USING(product_id)
 	JOIN categories ca USING(category_id)
 	WHERE o.status <> 'anulowane'
-	GROUP BY ca.name
+	GROUP BY ca.name, ca.category_id
 ),
 przychod_sklep AS (
 	SELECT 
@@ -29,9 +30,11 @@ przychod_sklep AS (
 	FROM przychod_na_kategorie 
 )
 
-SELECT name, przychod,
-	ROUND(przychod / (SELECT laczny FROM przychod_sklep) * 100, 2)
-FROM przychod_na_kategorie
+SELECT ca.name, 
+	COALESCE(przychod, 0) AS przychod,
+	ROUND(COALESCE(przychod, 0) / (SELECT laczny FROM przychod_sklep) * 100, 2)
+FROM categories ca
+LEFT JOIN przychod_na_kategorie pnk ON pnk.category_id = ca.category_id
 ORDER BY przychod DESC;
 
 -- Zadanie 3
