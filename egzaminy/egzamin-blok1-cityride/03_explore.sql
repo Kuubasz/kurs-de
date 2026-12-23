@@ -29,6 +29,15 @@ SELECT
 FROM raw.rides
 
 
+-- Zadanie 4
+
+SELECT COUNT(*) AS brak_kwoty
+FROM raw.rides
+WHERE fare IS NULL
+
+SELECT COUNT(*) AS brak_kwoty
+FROM raw.rides
+WHERE fare IS NULL AND status = 'completed'
 
 
 
