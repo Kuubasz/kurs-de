@@ -1,0 +1,18 @@
+SELECT 'cities' AS nazwa_tabeli, COUNT(*) AS liczba_wierszy
+FROM raw.cities
+UNION ALL
+SELECT 'drivers' ,COUNT(*)
+FROM raw.drivers
+UNION ALL
+SELECT 'riders' ,COUNT(*)
+FROM raw.riders
+UNION ALL
+SELECT 'rides' ,COUNT(*)
+FROM raw.rides
+UNION ALL
+SELECT 'ratings',COUNT(*)
+FROM raw.ratings
+
+
+
+
