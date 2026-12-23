@@ -1,3 +1,5 @@
+-- Zadanie 1
+
 SELECT 'cities' AS nazwa_tabeli, COUNT(*) AS liczba_wierszy
 FROM raw.cities
 UNION ALL
@@ -12,6 +14,13 @@ FROM raw.rides
 UNION ALL
 SELECT 'ratings',COUNT(*)
 FROM raw.ratings
+
+-- Zadanie 2
+
+SELECT status, COUNT(*) AS wartsoc
+FROM raw.rides
+GROUP BY status
+
 
 
 
