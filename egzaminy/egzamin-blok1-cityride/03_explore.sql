@@ -21,6 +21,13 @@ SELECT status, COUNT(*) AS wartsoc
 FROM raw.rides
 GROUP BY status
 
+-- Zadanie 3
+
+SELECT
+	MIN(request_time) AS najstarszy_przejazd,
+	MAX(request_time) AS najnowszy_przejazd
+FROM raw.rides
+
 
 
 
