@@ -1,6 +1,6 @@
--- Zadanie 1
+--  1
 
-SELECT 'cities' AS nazwa_tabeli, COUNT(*) AS liczba_wierszy
+SELECT 'cities' AS tabel_name, COUNT(*) AS rows_amount
 FROM raw.cities
 UNION ALL
 SELECT 'drivers' ,COUNT(*)
@@ -15,27 +15,27 @@ UNION ALL
 SELECT 'ratings',COUNT(*)
 FROM raw.ratings
 
--- Zadanie 2
+-- 2
 
-SELECT status, COUNT(*) AS wartsoc
+SELECT status, COUNT(*) AS value
 FROM raw.rides
 GROUP BY status
 
--- Zadanie 3
+--  3
 
 SELECT
-	MIN(request_time) AS najstarszy_przejazd,
-	MAX(request_time) AS najnowszy_przejazd
+	MIN(request_time) AS oldest_ride,
+	MAX(request_time) AS latest_ride
 FROM raw.rides
 
 
--- Zadanie 4
+--  4
 
-SELECT COUNT(*) AS brak_kwoty
+SELECT COUNT(*) AS no_amount
 FROM raw.rides
 WHERE fare IS NULL
 
-SELECT COUNT(*) AS brak_kwoty
+SELECT COUNT(*) AS no_amount
 FROM raw.rides
 WHERE fare IS NULL AND status = 'completed'
 
