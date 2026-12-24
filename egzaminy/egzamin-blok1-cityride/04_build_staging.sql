@@ -1,10 +1,9 @@
--- Zadanie 4.1
-
+-- 4.1
 CREATE TABLE staging.rides_clean AS (
 
-WITH usuwanie_duplikatow AS (
+WITH delete_duplicates AS (
 		SELECT *,
-			ROW_NUMBER() OVER (PARTITION BY rider_id, driver_id, request_time ORDER BY ride_id ASC) AS ranga
+			ROW_NUMBER() OVER (PARTITION BY rider_id, driver_id, request_time ORDER BY ride_id ASC) AS ranking
 		FROM raw.rides
 )
 
@@ -23,11 +22,11 @@ SELECT
 	request_time::DATE AS ride_date,
 	DATE_TRUNC('month', request_time)::DATE as ride_month,
 	ROUND(EXTRACT(EPOCH FROM (dropoff_time - pickup_time) / 60), 2) AS duration_min
-FROM usuwanie_duplikatow 
-WHERE ranga = 1
+FROM delete_duplicates 
+WHERE ranking = 1
 );
 
--- Zadanie 4.2
+--  4.2
 
 CREATE TABLE staging.rides_enriched AS (
 	SELECT 
@@ -48,8 +47,6 @@ CREATE TABLE staging.rides_enriched AS (
 	LEFT JOIN raw.ratings AS rra ON rra.ride_id = src.ride_id
 	ORDER BY src.ride_id ASC
 );
-
-
 
 
 
