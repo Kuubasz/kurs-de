@@ -8,8 +8,8 @@ CREATE TABLE raw.drivers (
 	driver_id 	INT PRIMARY KEY,
 	full_name 	VARCHAR(50) NOT NULL,
 	city_id 	INT NOT NULL REFERENCES raw.cities(city_id),
-	car_class 	VARCHAR(50),
-	signup_date DATE
+	car_class 	VARCHAR(50) NOT NULL,
+	signup_date DATE NOT NULL
 );
 
 CREATE TABLE raw.riders (
