@@ -17,6 +17,28 @@ CREATE TABLE mart.monthly_kpis AS (
 );
 
 
+CREATE TABLE mart.driver_leaderboard AS (
+WITH driver_leaderboard AS (
+	SELECT 
+		src.driver_id,
+		rc.city_name,
+		COUNT(*)  AS completed_rides,
+		SUM(fare)  AS total_earnings,
+		ROUND(COALESCE(AVG(rating), 0), 2) AS avg_rating
+	FROM staging.rides_clean src
+	JOIN raw.drivers AS rd ON rd.driver_id = src.driver_id
+	JOIN raw.cities AS  rc  ON rc.city_id = rd.city_id
+	LEFT JOIN raw.ratings AS rr ON rr.ride_id = src.ride_id
+	WHERE src.status = 'completed'
+	GROUP BY src.driver_id, rc.city_name
+)
+
+SELECT *,
+	RANK() OVER (PARTITION BY city_name ORDER BY total_earnings DESC) AS rank_in_city
+FROM driver_leaderboard 
+ORDER BY driver_id ASC
+);
+
 
 
 
