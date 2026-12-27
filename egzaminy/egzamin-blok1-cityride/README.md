@@ -35,3 +35,4 @@ explorer .
 9. Z naszego otwartego folderu przenosimy do Query Tool plik 00 Klikamy ▶️ 
 	nastepnie w to samo miejsce przenosimy plik 01 Klikamy ▶️ 
 	powtarzamy to samo dla plikow 02 04 05 
+10. Pliki 03 i 06 to zadania (nie zmieniają nic w bazie)
