@@ -29,7 +29,7 @@ explorer .
 7. W polu Database wpisz nazwę cityride i kliknij Save. Jeśli nowa baza nie pojawi się od razu na
 	liście, kliknij prawym przyciskiem na „Databases” → Refresh.
 
-8. Kliknij prawym przyciskiem na bazę „sklep” → Query Tool. Ważne: Query Tool musi być
+8. Kliknij prawym przyciskiem na bazę „cityride” → Query Tool. Ważne: Query Tool musi być
 	otwarty na bazie cityride, nie na innej
 
 9. Z naszego otwartego folderu przenosimy do Query Tool plik 00 Klikamy ▶️ 
