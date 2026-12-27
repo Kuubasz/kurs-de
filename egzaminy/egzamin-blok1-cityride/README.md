@@ -26,7 +26,7 @@ explorer .
 ```
 6. Otworz pgAdmin kliknij prawym przyciskiem na „Databases” → Create → Database
 
-7. W polu Database wpisz nazwę cityride i kliknij Save. Jeśli nowa baza nie pojawi się od razu na
+7. W polu Database wpisz nazwę cityride (Jeśli masz już Baze o nazwie cityride wpisz np cityride1) i kliknij Save. Jeśli nowa baza nie pojawi się od razu na
 	liście, kliknij prawym przyciskiem na „Databases” → Refresh.
 
 8. Kliknij prawym przyciskiem na bazę „cityride” → Query Tool. Ważne: Query Tool musi być
