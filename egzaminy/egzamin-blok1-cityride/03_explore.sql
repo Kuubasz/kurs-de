@@ -13,31 +13,31 @@ SELECT 'rides' ,COUNT(*)
 FROM raw.rides
 UNION ALL
 SELECT 'ratings',COUNT(*)
-FROM raw.ratings
+FROM raw.ratings;
 
 -- 2
 
 SELECT status, COUNT(*) AS value
 FROM raw.rides
-GROUP BY status
+GROUP BY status;
 
 --  3
 
 SELECT
 	MIN(request_time) AS oldest_ride,
 	MAX(request_time) AS latest_ride
-FROM raw.rides
+FROM raw.rides;
 
 
 --  4
 
 SELECT COUNT(*) AS no_amount
 FROM raw.rides
-WHERE fare IS NULL
+WHERE fare IS NULL;
 
 SELECT COUNT(*) AS no_amount
 FROM raw.rides
-WHERE fare IS NULL AND status = 'completed'
+WHERE fare IS NULL AND status = 'completed';
 
 
 
